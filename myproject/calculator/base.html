@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Калькулятор{% endblock %}</title>
+</head>
+<body>
+    <nav>
+        <a href="{% url 'calculator' %}">Калькулятор</a> |
+        <a href="{% url 'history' %}">История</a>
+    </nav>
+    {% block content %}{% endblock %}
+</body>
+</html>

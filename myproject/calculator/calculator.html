@@ -1,0 +1,15 @@
+{% extends 'calculator/base.html' %}
+
+{% block title %}Калькулятор{% endblock %}
+
+{% block content %}
+<h1>Калькулятор</h1>
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Вычислить</button>
+</form>
+{% if result %}
+<p><strong>Результат:</strong> {{ result }}</p>
+{% endif %}
+{% endblock %}

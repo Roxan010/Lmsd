@@ -1,0 +1,20 @@
+{% extends 'calculator/base.html' %}
+
+{% block title %}История операций{% endblock %}
+
+{% block content %}
+<h1>История операций</h1>
+<form method="post">
+    {% csrf_token %}
+    <button type="submit" name="clear">Очистить историю</button>
+</form>
+<ul>
+    {% for item in history %}
+    <li>
+        {{ item.num1 }} {{ item.op }}
+        {% if item.num2 %} {{ item.num2 }}{% endif %}
+        = {{ item.result }} ({{ item.timestamp }})
+    </li>
+    {% endfor %}
+</ul>
+{% endblock %}
